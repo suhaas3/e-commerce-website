@@ -43,14 +43,27 @@ products.map(product => {
           <img src="images/icons/checkmark.png">
           Added
         </div>
-
-        <button class="add-to-cart-button button-primary">
+        <p class="added-html"></p>
+        <button class="add-to-cart-button button-primary js-added-to-cart">
           Add to Cart
         </button>
       </div>
   `;
-
-  console.log(htmlProducts);
 })
 
 document.querySelector('.js-products-grid').innerHTML = htmlProducts;
+
+document.querySelectorAll('.js-added-to-cart').forEach(button => {
+  button.addEventListener('click', () => {
+    const productContainer = button.closest('.product-container');
+    const addedHtml = productContainer.querySelector('.added-html');
+    setTimeout(() => {
+      addedHtml.innerHTML = 'Added';
+
+      setTimeout(() => {
+        addedHtml.innerHTML = '';
+      },2000)
+      clearTimeout();
+    })
+  });
+});
