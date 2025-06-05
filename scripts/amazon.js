@@ -44,7 +44,7 @@ products.map(product => {
           Added
         </div>
         <p class="added-html"></p>
-        <button class="add-to-cart-button button-primary js-added-to-cart">
+        <button class="add-to-cart-button button-primary js-added-to-cart" data-product-id=${product.id}>
           Add to Cart
         </button>
       </div>
@@ -62,8 +62,45 @@ document.querySelectorAll('.js-added-to-cart').forEach(button => {
 
       setTimeout(() => {
         addedHtml.innerHTML = '';
-      },2000)
+      }, 2000)
       clearTimeout();
     })
   });
 });
+
+
+document.querySelectorAll('.js-added-to-cart').forEach(button => {
+  button.addEventListener('click', () => {
+    const productId = button.dataset.productId;
+
+    let matchingItem;
+
+    cart.forEach(item => {
+      if (productId === item.productId) {
+        matchingItem = item;
+      }
+    })
+
+    if (matchingItem) {
+      matchingItem.quantity += 1;
+    } else {
+      cart.push({
+        productId,
+        quantity: 1
+      })
+    }
+
+
+    let cartQuantity = 0;
+
+    cart.forEach(item => {
+      cartQuantity += item.quantity;
+    })
+
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+    console.log(cartQuantity)
+    console.log(cart)
+  })
+})
+
