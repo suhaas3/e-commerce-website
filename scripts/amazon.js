@@ -1,4 +1,7 @@
-let htmlProducts = ''
+import { cart } from "../data/cart.js";
+import { products } from "../data/products.js";
+
+let htmlProducts = '';
 
 products.map(product => {
   htmlProducts += `
