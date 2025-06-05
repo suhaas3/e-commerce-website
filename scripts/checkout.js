@@ -121,7 +121,4 @@ function calculateTotalQuantity() {
   })
 
   document.querySelector('.js-return-to-home-link').innerHTML =`${ totalCartQuantity} items`;
-  console.log(totalCartQuantity);
 }
-
-calculateTotalQuantity();
