@@ -22,7 +22,7 @@ products.map(product => {
         </div>
 
         <div class="product-price">
-          $${product.priceCents / 100}
+          $${(product.priceCents / 100).toFixed(2)}
         </div>
 
         <div class="product-quantity-container">
@@ -58,13 +58,15 @@ document.querySelector('.js-products-grid').innerHTML = htmlProducts;
 
 
 function updateCartQuantity() {
+
   let cartQuantity = 0;
 
-    cart.forEach(item => {
-      cartQuantity += item.quantity;
-    })
+  cart.forEach(item => {
+    cartQuantity += item.quantity;
+  })
 
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
 }
 
 document.querySelectorAll('.js-added-to-cart').forEach(button => {
@@ -88,7 +90,9 @@ document.querySelectorAll('.js-added-to-cart').forEach(button => {
     const productId = button.dataset.productId;
 
     addTOCart(productId);
+
     updateCartQuantity();
+
   })
 })
 
