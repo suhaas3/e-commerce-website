@@ -26,7 +26,7 @@ export function renderPaymentSummary() {
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
+            <div class="js-items">Items (${totalCartItems()}):</div>
             <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
           </div>
 
@@ -56,4 +56,13 @@ export function renderPaymentSummary() {
   `;
 
   document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHtml;
+}
+
+export function totalCartItems() {
+  let cartTotalItems = 0;
+  cart.forEach((cartItem) => {
+    cartTotalItems +=cartItem.quantity;
+  })
+
+  return cartTotalItems;
 }

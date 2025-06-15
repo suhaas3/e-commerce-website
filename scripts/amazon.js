@@ -1,6 +1,7 @@
 import { cart, addTOCart, updateCartQuantity } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
+import { totalCartItems } from "./checkout/paymentSummary.js";
 
 let htmlProducts = '';
 
@@ -85,3 +86,4 @@ document.querySelectorAll('.js-added-to-cart').forEach(button => {
   })
 })
 
+document.querySelector('.js-cart-quantity').innerHTML = `${totalCartItems()}`
