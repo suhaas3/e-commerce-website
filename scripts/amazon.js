@@ -1,12 +1,16 @@
 import { cart, addTOCart, updateCartQuantity } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { totalCartItems } from "./checkout/paymentSummary.js";
 
-let htmlProducts = '';
+loadProducts(renderProductsGrid);
 
-products.map(product => {
-  htmlProducts += `
+function renderProductsGrid() {
+
+  let htmlProducts = '';
+
+  products.map(product => {
+    htmlProducts += `
           <div class="product-container">
         <div class="product-image-container">
           <img class="product-image" src="${product.image}">
@@ -56,36 +60,38 @@ products.map(product => {
         </button>
       </div>
   `;
-})
-
-document.querySelector('.js-products-grid').innerHTML = htmlProducts;
-
-
-document.querySelectorAll('.js-added-to-cart').forEach(button => {
-  button.addEventListener('click', () => {
-    const productContainer = button.closest('.product-container');
-    const addedHtml = productContainer.querySelector('.added-html');
-    setTimeout(() => {
-      addedHtml.innerHTML = 'Added';
-
-      setTimeout(() => {
-        addedHtml.innerHTML = '';
-      }, 2000)
-      clearTimeout();
-    })
-  });
-});
-
-
-document.querySelectorAll('.js-added-to-cart').forEach(button => {
-  button.addEventListener('click', () => {
-    const productId = button.dataset.productId;
-
-    addTOCart(productId);
-
-    updateCartQuantity();
-
   })
-})
 
-document.querySelector('.js-cart-quantity').innerHTML = `${totalCartItems()}`
+  document.querySelector('.js-products-grid').innerHTML = htmlProducts;
+
+
+  document.querySelectorAll('.js-added-to-cart').forEach(button => {
+    button.addEventListener('click', () => {
+      const productContainer = button.closest('.product-container');
+      const addedHtml = productContainer.querySelector('.added-html');
+      setTimeout(() => {
+        addedHtml.innerHTML = 'Added';
+
+        setTimeout(() => {
+          addedHtml.innerHTML = '';
+        }, 2000)
+        clearTimeout();
+      })
+    });
+  });
+
+
+  document.querySelectorAll('.js-added-to-cart').forEach(button => {
+    button.addEventListener('click', () => {
+      const productId = button.dataset.productId;
+
+      addTOCart(productId);
+
+      updateCartQuantity();
+
+    })
+  })
+
+  document.querySelector('.js-cart-quantity').innerHTML = `${totalCartItems()}`
+
+}
