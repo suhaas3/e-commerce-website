@@ -1,10 +1,10 @@
-import { cart, removeFromCart, updateDeliveryOption } from "../../data/cart.js";
+import { cart, removeFromCart, updateCartQuantity, updateDeliveryOption } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
-import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions, getDeliveryOption } from "../../data/deliveryOptions.js";
 import { renderPaymentSummary } from "./paymentSummary.js";
+import { renderCheckoutHtml } from "./checkoutSummary.js";
 import { totalCartItems } from "./paymentSummary.js";
 
 
@@ -50,11 +50,16 @@ export function renderOrderSummary() {
                 </div>
                 <div class="product-quantity">
                   <span>
-                    Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                    Quantity: <span class="quantity-label js-quantity-label-${productId}">${cartItem.quantity}</span>
                   </span>
-                  <span class="update-quantity-link link-primary">
+                  <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingProduct.id}">
                     Update
                   </span>
+                  <input class="quantity-input js-quantity-link-${matchingProduct.id}">
+              <span class="save-quantity-link link-primary js-save-link"
+                  data-product-id="${matchingProduct.id}">
+                  Save
+              </span>
                   <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
                     Delete
                   </span>
@@ -125,11 +130,81 @@ export function renderOrderSummary() {
 
       calculateTotalQuantity();
       renderPaymentSummary();
+      renderCheckoutHtml();
 
     })
   })
 
-  function calculateTotalQuantity() {
+  updateCartQuantityInput();
+
+  function updateCartQuantityInput() {
+    renderCheckoutHtml();
+
+    document.querySelectorAll('.js-update-link')
+      .forEach((link) => {
+        link.addEventListener('click', () => {
+          const productId = link.dataset.productId;
+          
+          const container = document.querySelector(
+  `.js-cart-item-container-${productId}`
+);
+          container.classList.add('is-editing-quantity');
+
+          document.body.addEventListener('keydown',(Event) => {
+            if(Event.key === 'Enter'){
+              updateQuantityALL(link);
+            }
+          })
+      });
+    });
+
+    function updateQuantityALL(link) {
+      const productId = link.dataset.productId;
+      const inputValue = document.querySelector(`.js-quantity-link-${productId}`);
+      const newQuantity = Number(inputValue.value);
+
+      if (newQuantity <= 0 || newQuantity > 10) {
+        alert('minimum quantity is 1 and maximum quantity is 10 , please update correctly')
+
+        return;
+      }
+
+      updateCartQuantity(productId,newQuantity);
+
+      const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
+
+      quantityLabel.innerHTML = newQuantity;
+
+      updateCartQuantityInput();
+
+      const container = document.querySelector(
+  `.js-cart-item-container-${productId}`
+);
+
+      container.classList.remove('is-editing-quantity');
+
+      renderCheckoutHtml();
+      renderPaymentSummary();
+    }
+
+    document.querySelectorAll('.js-save-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        updateQuantityALL(link);
+      })
+    })
+
+    document.querySelectorAll('.js-delivery-option').forEach((element) => {
+    element.addEventListener('click', () => {
+      const { productId, deliveryOptionId } = element.dataset;
+      updateDeliveryOption(productId, deliveryOptionId);
+      renderCheckoutHtml();
+      renderOrderSummary();
+      renderPaymentSummary();
+    })
+  })
+  }
+
+ function calculateTotalQuantity() {
 
     let totalCartQuantity = 0;
 
@@ -140,14 +215,15 @@ export function renderOrderSummary() {
     document.querySelector('.js-return-to-home-link').innerHTML = `${totalCartQuantity} items`;
   }
 
-  document.querySelectorAll('.js-delivery-option').forEach((element) => {
-    element.addEventListener('click', () => {
-      const { productId, deliveryOptionId } = element.dataset;
-      updateDeliveryOption(productId, deliveryOptionId);
-      renderOrderSummary();
-      renderPaymentSummary();
-    })
-  })
+  // document.querySelectorAll('.js-delivery-option').forEach((element) => {
+  //   element.addEventListener('click', () => {
+  //     const { productId, deliveryOptionId } = element.dataset;
+  //     updateDeliveryOption(productId, deliveryOptionId);
+  //     renderCheckoutHtml();
+  //     renderOrderSummary();
+  //     renderPaymentSummary();
+  //   })
+  // })
 }
 
-document.querySelector('.js-return-to-home-link').innerHTML = `${totalCartItems()} items`
+// document.querySelector('.js-return-to-home-link').innerHTML = `${totalCartItems()} items`;

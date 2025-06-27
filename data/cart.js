@@ -57,17 +57,14 @@ export function removeFromCart(productId) {
 }
 
 
-export function updateCartQuantity() {
+export function updateCartQuantity(productId,newQuantity) {
 
-  let cartQuantity = 0;
-
-  cart.forEach(cartItem => {
-    cartQuantity += cartItem.quantity;
-  })
-
-  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-
-  return cartQuantity;
+  cart.forEach((cartItem) => {
+      if(cartItem.productId === productId){
+        cartItem.quantity=newQuantity;
+      }
+    })
+    saveToStorage();
 
 }
 

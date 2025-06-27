@@ -1,5 +1,6 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
+import { renderCheckoutHtml } from "./checkout/checkoutSummary.js";
 // import '../data/cart-oop.js';
 // import '../data/cart-class.js';
 // import '../data/backend-practice.js';
@@ -24,6 +25,7 @@ async function loadPage() {
     console.log('unexpected error. please try agian later.')
   }
 
+  renderCheckoutHtml();
   renderOrderSummary();
   renderPaymentSummary();
 
