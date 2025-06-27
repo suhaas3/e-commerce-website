@@ -1,4 +1,4 @@
-import { cart, addTOCart, updateCartQuantity } from "../data/cart.js";
+import { cart, addToCart, updateCartQuantity } from "../data/cart.js";
 import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { totalCartItems } from "./checkout/paymentSummary.js";
@@ -9,7 +9,27 @@ function renderProductsGrid() {
 
   let htmlProducts = '';
 
-  products.map(product => {
+   const url = new URL(window.location.href);
+  const search = url.searchParams.get('search');
+
+  let filteredProducts = products;
+
+  if(search) {
+    filteredProducts = products.filter((product)=>{
+      let matchingKeyword = false;
+
+      product.keywords.forEach((keyword) => {
+        if (keyword.toLowerCase().includes(search.toLowerCase())) {
+          matchingKeyword = true;
+        }
+      });
+
+      return matchingKeyword ||
+        product.name.toLowerCase().includes(search.toLowerCase());
+    });
+  }
+
+  filteredProducts.map(product => {
     htmlProducts += `
           <div class="product-container">
         <div class="product-image-container">
@@ -85,7 +105,7 @@ function renderProductsGrid() {
     button.addEventListener('click', () => {
       const productId = button.dataset.productId;
 
-      addTOCart(productId);
+      addToCart(productId);
 
       updateCartQuantity();
 
@@ -93,5 +113,19 @@ function renderProductsGrid() {
   })
 
   document.querySelector('.js-cart-quantity').innerHTML = `${totalCartItems()}`
+
+
+  document.querySelector('.js-search-button')
+    .addEventListener('click', () => {
+      const search = document.querySelector('.js-search-bar').value;
+      window.location.href = `index.html?search=${search}`;
+    });
+  document.querySelector('.js-search-bar')
+  .addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      const searchTerm = document.querySelector('.js-search-bar').value;
+      window.location.href = `index.html?search=${searchTerm}`;
+    }
+  });
 
 }

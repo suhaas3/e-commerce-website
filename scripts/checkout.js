@@ -15,7 +15,7 @@ async function loadPage() {
 
     const value = await new Promise((resolve, reject) => {
       //throw 'error2';
-      loadCartFetch(() => {
+      loadCart(() => {
         //reject('error3');
         resolve('value 3');
       });
@@ -23,7 +23,6 @@ async function loadPage() {
   } catch(error) {
     console.log('unexpected error. please try agian later.')
   }
-
 
   renderOrderSummary();
   renderPaymentSummary();
