@@ -99,3 +99,13 @@ export function loadCart(fun) {
   xhr.open('GET', 'https://supersimplebackend.dev/cart');
   xhr.send();
 }
+
+export function loadCartFetch(fun) {
+  const promise = fetch('https://supersimplebackend.dev/cart').then((response) => {
+    return response.json();
+  })
+
+  console.log(promise,'this is loadCartFetch');
+
+  fun();
+}
